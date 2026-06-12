@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图片保存助手</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="headerRow">
+          <h1>图片保存助手</h1>
+          <button id="settingsBtn" type="button" class="settingsBtn">⚙ 设置</button>
+        </div>
+        <p id="pageInfo">正在读取当前页面</p>
+      </header>
+
+      <section class="actions" aria-label="操作">
+        <button id="batchBtn" type="button">批量保存图片</button>
+        <button id="visibleShotBtn" type="button">截取当前屏幕</button>
+        <button id="fullShotBtn" type="button">滚动长截屏</button>
+      </section>
+
+      <section class="settings" aria-label="保存设置">
+        <label>保存目录</label>
+        <div class="pathRow">
+          <div class="inputWrapper">
+            <input type="text" id="folderPathInput" placeholder="粘贴文件夹路径后保存">
+            <button id="browseFolderBtn" type="button" class="iconBtn" title="浏览选择目录">&#x1f50d;</button>
+          </div>
+          <button id="savePathBtn" type="button">保存</button>
+        </div>
+        <p id="folderInfo" class="hint">请先选择系统保存目录。</p>
+      </section>
+
+      <section class="progressWrap" aria-live="polite">
+        <div id="statusText">准备就绪</div>
+        <div class="progress">
+          <div id="progressBar"></div>
+        </div>
+      </section>
+    </main>
+    <script src="storage-helper.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>快捷键设置 - 图片保存助手</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f7f9;
+        --panel: #ffffff;
+        --text: #17202a;
+        --muted: #657180;
+        --line: #d9dee6;
+        --accent: #176b87;
+        --accent-dark: #0f5068;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: 20px;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+
+      .subtitle {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .label {
+        font-weight: 600;
+      }
+
+      .shortcut-btn {
+        font-family: "SF Mono", "Fira Code", "Menlo", monospace;
+        font-size: 13px;
+        color: var(--accent);
+        background: #eef6f9;
+        padding: 4px 12px;
+        border-radius: 4px;
+        border: 1px solid #c4dce5;
+        cursor: pointer;
+        min-width: 80px;
+        text-align: center;
+        transition: all 0.12s;
+      }
+
+      .shortcut-btn:hover {
+        border-color: var(--accent);
+        background: #d6eaf0;
+      }
+
+      .shortcut-btn.recording {
+        border-color: var(--accent);
+        background: #176b87;
+        color: #fff;
+        animation: pulse 1.2s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(23, 107, 135, 0.28); }
+        50% { box-shadow: 0 0 0 8px rgba(23, 107, 135, 0); }
+      }
+
+      .hint {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .reset-btn {
+        font-size: 13px;
+        padding: 0 12px;
+        height: 30px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .reset-btn:hover {
+        background: var(--bg);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
+      .actions-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      button {
+        height: 34px;
+        padding: 0 16px;
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        background: var(--accent);
+        color: #fff;
+        font: 650 14px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        cursor: pointer;
+      }
+
+      button:hover {
+        border-color: var(--accent-dark);
+        background: var(--accent-dark);
+      }
+
+      .ghost {
+        border-color: var(--line);
+        background: #fff;
+        color: var(--text);
+      }
+
+      .ghost:hover {
+        background: var(--bg);
+        border-color: var(--muted);
+      }
+
+      .status {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--muted);
+        min-height: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>快捷键设置</h2>
+    <p class="subtitle">点击快捷键按钮，然后按下你想要的组合键来重新设置</p>
+
+    <div class="card">
+      <div class="row">
+        <span class="label">批量保存图片</span>
+        <button class="shortcut-btn" data-action="batch-save">Alt+Q</button>
+      </div>
+      <p class="hint">收集当前页面所有图片并打开选择弹窗</p>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="label">截取当前屏幕</span>
+        <button class="shortcut-btn" data-action="visible-screenshot">Alt+W</button>
+      </div>
+      <p class="hint">截取当前可视区域并保存到指定目录</p>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="label">滚动长截屏</span>
+        <button class="shortcut-btn" data-action="full-screenshot">Alt+E</button>
+      </div>
+      <p class="hint">滚动并拼接完整长截图保存到指定目录</p>
+    </div>
+
+    <div class="actions-row">
+      <button id="saveBtn" type="button">保存设置</button>
+      <button id="resetBtn" type="button" class="ghost">恢复默认</button>
+    </div>
+    <div class="status" id="status"></div>
+
+    <script src="settings.js"></script>
+  </body>
+</html>

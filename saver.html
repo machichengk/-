@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图片保存助手</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 18px;
+        color: #17202a;
+        font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      button {
+        height: 34px;
+        padding: 0 14px;
+        border: 1px solid #176b87;
+        border-radius: 6px;
+        background: #176b87;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      #retryBtn {
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status">正在保存图片...</div>
+    <button id="retryBtn" type="button" hidden>授权并保存</button>
+    <script src="storage-helper.js"></script>
+    <script src="saver.js"></script>
+  </body>
+</html>
